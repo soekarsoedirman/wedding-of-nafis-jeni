@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Romeo & Juliet</title>
+    <!-- Tailwind CSS untuk tata letak yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk tipografi yang elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan Font Custom */
+        .font-handwriting { font-family: 'Great Vibes', cursive; }
+        .font-serif-custom { font-family: 'Playfair Display', serif; }
+        .font-sans-custom { font-family: 'Poppins', sans-serif; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf8f5;
+            overflow-x: hidden;
+            /* Tambahan: Mencegah scroll sebelum undangan dibuka */
+            overflow-y: hidden;
+        }
+
+        /* --- STYLING COVER (Tanpa Checkbox Hack) --- */
+        .cover-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s ease-in-out;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Class ini akan ditambahkan oleh JavaScript saat tombol diklik */
+        .cover-screen.hide-cover {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        /* Efek denyut pada tombol buka */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .btn-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- ==================== COVER SECTION ==================== -->
+    <div id="cover-screen" class="cover-screen text-center px-4">
+        <div class="text-white space-y-6">
+            <p class="font-sans-custom tracking-widest uppercase text-sm mb-2">The Wedding Of</p>
+            <h1 class="font-handwriting text-5xl md:text-7xl mb-8">Romeo & Juliet</h1>
+            
+            <div class="bg-white/20 backdrop-blur-sm rounded-xl p-6 border border-white/30 max-w-sm mx-auto my-8">
+                <p class="text-sm mb-2 opacity-90">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <!-- NAMA TAMU UNDANGAN -->
+                <p class="text-xl md:text-2xl font-serif-custom font-semibold" id="namaTamu">Tamu Undangan Spesial</p>
+            </div>
+
+            <!-- Mengganti Div menjadi Element Button agar semantik -->
+            <button id="btn-open-invitation" class="inline-block mt-8 btn-pulse bg-white text-gray-900 px-8 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors shadow-lg cursor-pointer">
+                Buka Undangan
+            </button>
+            <p class="text-xs mt-4 opacity-70">*Klik untuk membuka</p>
+        </div>
+    </div>
+    <!-- ==================== JAVASCRIPT SECTION ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnOpen = document.getElementById('btn-open-invitation');
+            const coverScreen = document.getElementById('cover-screen');
+            const body = document.body;
+
+            btnOpen.addEventListener('click', () => {
+                // 1. Tambahkan class hide-cover untuk menggeser cover ke atas (animasi CSS)
+                coverScreen.classList.add('hide-cover');
+                
+                // 2. Kembalikan fungsi scroll pada halaman agar konten bisa dilihat
+                body.style.overflowY = 'auto';
+            });
+        });
+    </script>
+
+    <!-- ==================== MAIN CONTENT SECTION ==================== -->
+    <main class="main-content">
+        
+        <!-- HERO SECTION (FOTO PASANGAN) -->
+        <section class="min-h-screen relative flex items-center justify-center pt-20 pb-16 px-4">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Couple" class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-gradient-to-b from-[#faf8f5]/50 to-[#faf8f5]"></div>
+            </div>
+
+            <div class="relative z-10 max-w-3xl mx-auto text-center">
+                <p class="font-sans-custom tracking-[0.3em] uppercase text-sm text-gray-500 mb-4 md:mb-8">Pernikahan Kami</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-12">
+                    
+                    <!-- Pengantin Pria -->
+                    <div class="text-center">
+                        <div class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl mb-4">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Groom" class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Romeo Montague</h2>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2">Putra dari Bpk. Montague <br class="md:hidden"> & Ibu Montague</p>
+                    </div>
+
+                    <div class="text-5xl md:text-6xl font-handwriting text-rose-400 py-2 md:py-0">&</div>
+
+                    <!-- Pengantin Wanita -->
+                    <div class="text-center">
+                        <div class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl mb-4">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Bride" class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Juliet Capulet</h2>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2">Putri dari Bpk. Capulet <br class="md:hidden"> & Ibu Capulet</p>
+                    </div>
+                </div>
+                
+                <p class="max-w-xl mx-auto text-sm md:text-base text-gray-600 leading-relaxed italic px-2">
+                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                </p>
+            </div>
+        </section>
+
+        <!-- INFO ACARA SECTION -->
+        <section class="py-16 md:py-20 bg-white px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-handwriting text-4xl md:text-5xl text-rose-500 mb-2">Informasi Acara</h2>
+                    <p class="text-sm md:text-base text-gray-500 max-w-lg mx-auto">Dengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara kami.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Akad Nikah -->
+                    <div class="bg-[#faf8f5] p-6 md:p-8 rounded-2xl text-center shadow-sm border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-rose-400"></div>
+                        <h3 class="font-serif-custom text-xl md:text-2xl font-semibold mb-4 text-gray-800">Akad Nikah</h3>
+                        <div class="space-y-3 md:space-y-4 text-gray-600">
+                            <p class="font-medium text-base md:text-lg">Sabtu, 25 Desember 2026</p>
+                            <p class="text-sm md:text-base">08:00 WIB - Selesai</p>
+                            <hr class="w-16 mx-auto border-gray-300 my-2">
+                            <p class="font-medium text-gray-800">Masjid Agung Banten</p>
+                            <p class="text-xs md:text-sm">Banten, Kec. Kasemen, Kota Serang, Banten</p>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="bg-[#faf8f5] p-6 md:p-8 rounded-2xl text-center shadow-sm border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-rose-400"></div>
+                        <h3 class="font-serif-custom text-xl md:text-2xl font-semibold mb-4 text-gray-800">Resepsi</h3>
+                        <div class="space-y-3 md:space-y-4 text-gray-600">
+                            <p class="font-medium text-base md:text-lg">Sabtu, 25 Desember 2026</p>
+                            <p class="text-sm md:text-base">11:00 WIB - 15:00 WIB</p>
+                            <hr class="w-16 mx-auto border-gray-300 my-2">
+                            <p class="font-medium text-gray-800">Hotel Royale Krakatau</p>
+                            <p class="text-xs md:text-sm">Jl. KH. Yasin Beji No.4, Cilegon, Banten</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GMAPS SECTION -->
+        <section class="py-16 md:py-20 bg-[#faf8f5] px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-handwriting text-4xl md:text-5xl text-rose-500 mb-4">Lokasi Acara</h2>
+                <p class="text-sm md:text-base text-gray-500 mb-8 md:mb-10 max-w-lg mx-auto">Silakan gunakan peta di bawah ini untuk memudahkan perjalanan Anda menuju lokasi resepsi kami.</p>
+                
+                <!-- Wrapper Iframe untuk tampilan peta yang lebih lega di mobile dan desktop -->
+                <div class="relative w-full overflow-hidden rounded-2xl shadow-lg border-4 border-white h-[300px] md:h-[450px]">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.060935560943!2d106.01254391476882!3d-6.017772895642861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e418e38101a0841%3A0xc6f3f019c05cfb40!2sThe%20Royale%20Krakatau%20Hotel!5e0!3m2!1sen!2sid!4v1678123456789!5m2!1sen!2sid" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                
+                <a href="https://goo.gl/maps/banten-royale-krakatau" target="_blank" rel="noopener noreferrer" class="inline-block mt-8 bg-gray-800 text-white text-sm md:text-base px-6 md:px-8 py-3 rounded-full hover:bg-rose-500 transition-colors duration-300 shadow-md">
+                    Buka di Google Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- music -->
+        <audio id="backgroundMusic" loop>
+            <source src="mp3/Cupid Versi Pak Jokowi - Lirik Video.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- FOOTER -->
+        <footer class="bg-gray-900 text-white text-center py-10">
+            <p class="font-handwriting text-4xl mb-4">Romeo & Juliet</p>
+            <p class="text-sm opacity-60">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            <p class="text-xs opacity-40 mt-8">© 2026 Digital Invitation. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    
+    <script src="js/tamu.js"></script>
+</body>
+</html>
