@@ -30,7 +30,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img/WhatsApp-Image-2026-12-02-at-13.45.02.webp') center/cover no-repeat;
             z-index: 50;
             display: flex;
             flex-direction: column;
@@ -81,22 +81,7 @@
             <p class="text-xs mt-4 opacity-70">*Klik untuk membuka</p>
         </div>
     </div>
-    <!-- ==================== JAVASCRIPT SECTION ==================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const btnOpen = document.getElementById('btn-open-invitation');
-            const coverScreen = document.getElementById('cover-screen');
-            const body = document.body;
-
-            btnOpen.addEventListener('click', () => {
-                // 1. Tambahkan class hide-cover untuk menggeser cover ke atas (animasi CSS)
-                coverScreen.classList.add('hide-cover');
-                
-                // 2. Kembalikan fungsi scroll pada halaman agar konten bisa dilihat
-                body.style.overflowY = 'auto';
-            });
-        });
-    </script>
+    
 
     <!-- ==================== MAIN CONTENT SECTION ==================== -->
     <main class="main-content">
@@ -105,7 +90,7 @@
         <section class="min-h-screen relative flex items-center justify-center pt-20 pb-16 px-4">
             <!-- Background Image -->
             <div class="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Couple" class="w-full h-full object-cover opacity-20">
+                <img src="img/WhatsApp-Image-2026-12-02-at-13.45.02.webp" alt="Couple" class="w-full h-full object-cover opacity-20">
                 <div class="absolute inset-0 bg-gradient-to-b from-[#faf8f5]/50 to-[#faf8f5]"></div>
             </div>
 
@@ -116,9 +101,9 @@
                     <!-- Pengantin Pria -->
                     <div class="text-center">
                         <div class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl mb-4">
-                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Groom" class="w-full h-full object-cover">
+                            <img src="img/WhatsApp-Image-2026-12-02-at-13.45.03.webp" alt="Groom" class="w-full h-full object-cover object-top">
                         </div>
-                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Romeo Montague</h2>
+                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Nafis Fikri</h2>
                         <p class="text-xs md:text-sm text-gray-500 mt-2">Putra dari Bpk. Montague <br class="md:hidden"> & Ibu Montague</p>
                     </div>
 
@@ -127,9 +112,9 @@
                     <!-- Pengantin Wanita -->
                     <div class="text-center">
                         <div class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl mb-4">
-                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Bride" class="w-full h-full object-cover">
+                            <img src="img/WhatsApp-Image-2026-12-02-at-ohuhiu.webp" alt="Bride" class="w-full h-full object-cover object-top">
                         </div>
-                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Juliet Capulet</h2>
+                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Jeni Aulia</h2>
                         <p class="text-xs md:text-sm text-gray-500 mt-2">Putri dari Bpk. Capulet <br class="md:hidden"> & Ibu Capulet</p>
                     </div>
                 </div>
@@ -204,7 +189,7 @@
 
         <!-- music -->
         <audio id="backgroundMusic" loop>
-            <source src="mp3/Cupid Versi Pak Jokowi - Lirik Video.mp3" type="audio/mpeg">
+            <source src="mp3/Nadhif Basalamah - bergema sampai selamanya (Official Lyric Video).mp3" type="audio/mpeg">
         </audio>
 
         <!-- FOOTER -->
@@ -216,7 +201,24 @@
 
     </main>
 
+    <!-- ==================== JAVASCRIPT SECTION ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnOpen = document.getElementById('btn-open-invitation');
+            const coverScreen = document.getElementById('cover-screen');
+            const body = document.body;
+
+            btnOpen.addEventListener('click', () => {
+                // 1. Tambahkan class hide-cover untuk menggeser cover ke atas (animasi CSS)
+                coverScreen.classList.add('hide-cover');
+                
+                // 2. Kembalikan fungsi scroll pada halaman agar konten bisa dilihat
+                body.style.overflowY = 'auto';
+            });
+        });
+    </script>
     
     <script src="js/tamu.js"></script>
+    <script src="js/music.js"></script>
 </body>
 </html>
