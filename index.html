@@ -1,213 +1,480 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Undangan Pernikahan - Nafis & Jeni</title>
     <!-- Tailwind CSS untuk tata letak yang cepat dan responsif -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts untuk tipografi yang elegan -->
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Pengaturan Font Custom */
+        .font-handwriting {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-custom {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-sans-custom {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf8f5;
+            overflow-y: hidden;
+        }
+
+        /* --- STYLING COVER --- */
+        .cover-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img/WhatsApp-Image-2026-12-02-at-13.45.02.webp') center/cover no-repeat;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s ease-in-out;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .cover-screen.hide-cover {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        /* Efek denyut pada tombol buka */
+        @keyframes pulse-soft {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .btn-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+
+        /* Animasi putar lambat untuk ikon musik */
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        /* ===== SCROLL REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-24px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(24px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Delay kelas untuk stagger */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+
+        /* ===== ANIMASI DEKORATIF ===== */
+
+        /* Floating naik-turun lembut */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Shimmer pada garis dekoratif */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .shimmer-line {
+            background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.5), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2.5s linear infinite;
+        }
+
+        /* Denyut lembut pada tanggal besar */
+        @keyframes glow-pulse {
+            0%, 100% {
+                text-shadow: 0 0 8px rgba(244, 63, 94, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(244, 63, 94, 0.55), 0 0 32px rgba(244, 63, 94, 0.25);
+            }
+        }
+
+        .glow-text {
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        /* Countdown angka flip effect */
+        @keyframes flip-in {
+            0% {
+                transform: rotateX(-90deg);
+                opacity: 0;
+            }
+            100% {
+                transform: rotateX(0deg);
+                opacity: 1;
+            }
+        }
+
+        .flip-animate {
+            animation: flip-in 0.4s ease forwards;
+        }
+
+        /* Partikel bintang/kelopak dekoratif */
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.25);
+            }
+        }
+
+        .star {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(244, 63, 94, 0.45);
+            box-shadow: 0 0 6px rgba(244, 63, 94, 0.3);
+            animation: twinkle var(--dur, 2s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            pointer-events: none;
+        }
+
+        /* Smooth hover lift untuk card */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(244, 63, 94, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+        }
+    </style>
 </head>
-<body class="text-white antialiased">
+
+<body class="text-gray-800 antialiased overflow-x-hidden">
 
     <!-- ==================== COVER SECTION ==================== -->
     <div id="cover-screen" class="cover-screen text-center px-4">
-        <div class="text-white space-y-6">
-            <p class="font-sans-custom tracking-[0.3em] uppercase text-xs md:text-sm text-rose-200 mb-2">The Wedding Of</p>
-            <h1 class="font-handwriting text-5xl md:text-7xl mb-8 text-white">Nafis & Jeni</h1>
-            
-            <div class="glass-card rounded-2xl p-6 max-w-sm mx-auto my-8 shadow-xl">
-                <p class="text-xs md:text-sm mb-2 text-slate-200">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-                <p class="text-xl md:text-2xl font-serif-custom font-semibold text-white" id="namaTamu">Tamu Undangan Spesial</p>
+        <div class="text-white space-y-6 w-full max-w-md mx-auto">
+            <p class="font-sans-custom tracking-widest uppercase text-xs sm:text-sm mb-2">The Wedding Of</p>
+            <h1 class="font-handwriting text-5xl md:text-7xl mb-8">Nafis & Jeni</h1>
+
+            <div class="bg-white/20 backdrop-blur-sm rounded-xl p-5 sm:p-6 border border-white/30 max-w-sm mx-auto my-6 sm:my-8">
+                <p class="text-xs sm:text-sm mb-2 opacity-90">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <p class="text-lg sm:text-xl md:text-2xl font-serif-custom font-semibold break-words" id="namaTamu">Tamu Undangan Spesial</p>
             </div>
 
-            <button id="btn-open-invitation" class="inline-block mt-8 btn-pulse bg-white/95 text-[#1e2336] px-8 py-3 rounded-full font-medium hover:bg-rose-200 transition-colors shadow-lg cursor-pointer">
+            <button id="btn-open-invitation"
+                class="inline-block mt-6 sm:mt-8 btn-pulse bg-white text-gray-900 px-8 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors shadow-lg cursor-pointer">
                 Buka Undangan
             </button>
         </div>
     </div>
-    
+
 
     <!-- ==================== MAIN CONTENT SECTION ==================== -->
-    <main class="main-content bg-gradient-to-b from-[#252b42] via-[#1e2336] to-[#171b2b]">
-
+    <main class="w-full overflow-x-hidden">
         <!-- SAVE THE DATE / OPENING BANNER SECTION -->
-        <section class="min-h-screen relative flex items-center justify-center py-16 px-4 overflow-hidden">
+        <section class="min-h-screen relative flex items-center justify-center py-12 sm:py-16 px-4 overflow-hidden bg-[#edf1f7]">
+            <!-- Background Foto dengan gradasi yang memudar penuh di bagian bawah -->
             <div class="absolute inset-0 z-0">
-                <img src="img/WhatsApp-Image-2026-12-02-at-13.45.02.webp" alt="Save The Date Background" class="w-full h-full object-cover object-center blur-sm scale-105 opacity-45">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#252b42]/80 via-[#383f5e]/60 to-[#1e2336]"></div>
+                <img src="img/WhatsApp-Image-2026-12-02-at-13.45.02.webp" alt="Save The Date Background"
+                    class="w-full h-full object-cover object-center opacity-20">
+                <!-- Gradasi halus yang berakhir solid 100% di #edf1f7 pada tepi bawah -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#f5f7fb]/80 via-[#edf1f7]/60 to-[#edf1f7]"></div>
             </div>
 
-            <!-- Bintang dekoratif -->
+            <!-- Partikel Bintang Dekoratif -->
             <span class="star" style="top:12%;left:8%;--dur:2.1s;--delay:0s;"></span>
-            <span class="star" style="top:25%;left:92%;--dur:3s;--delay:0.5s;"></span>
+            <span class="star" style="top:25%;left:90%;--dur:3s;--delay:0.5s;"></span>
             <span class="star" style="top:70%;left:5%;--dur:2.4s;--delay:1s;"></span>
             <span class="star" style="top:80%;left:88%;--dur:1.8s;--delay:0.3s;"></span>
-            <span class="star" style="top:45%;left:95%;--dur:2.7s;--delay:0.8s;"></span>
-            <span class="star" style="top:55%;left:3%;--dur:3.2s;--delay:1.2s;"></span>
+            <span class="star" style="top:45%;left:92%;--dur:2.7s;--delay:0.8s;"></span>
+            <span class="star" style="top:55%;left:4%;--dur:3.2s;--delay:1.2s;"></span>
 
-            <div class="relative z-10 w-full max-w-md mx-auto bg-white/15 backdrop-blur-md border border-white/30 rounded-t-full rounded-b-none px-6 pt-12 pb-10 text-center text-white shadow-2xl reveal">
-                
+            <!-- Kartu Bingkai Lengkungan (Arch) -->
+            <div
+                class="relative z-10 w-full max-w-md mx-auto bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-t-full rounded-b-3xl px-5 sm:px-6 pt-12 pb-10 text-center text-gray-800 shadow-lg reveal">
+
                 <!-- Monogram Inisial N & J -->
-                <div class="w-24 h-28 mx-auto mb-8 rounded-full border border-white/70 flex flex-col items-center justify-center relative bg-white/5 animate-float reveal-scale delay-200">
-                    <span class="font-handwriting text-4xl leading-none -ml-3">N</span>
-                    <span class="font-handwriting text-4xl leading-none ml-3 -mt-2">J</span>
+                <div
+                    class="w-20 h-24 sm:w-24 sm:h-28 mx-auto mb-6 sm:mb-8 rounded-full border border-rose-300/80 flex flex-col items-center justify-center relative bg-gradient-to-b from-rose-50/80 to-slate-50/80 text-rose-500 shadow-sm animate-float reveal-scale delay-200">
+                    <span class="font-handwriting text-3xl sm:text-4xl leading-none -ml-3">N</span>
+                    <span class="font-handwriting text-3xl sm:text-4xl leading-none ml-3 -mt-2">J</span>
                 </div>
 
                 <!-- Nama Pengantin -->
-                <div class="space-y-1 mb-8 reveal delay-300">
-                    <h1 class="font-serif-custom text-2xl sm:text-3xl md:text-4xl tracking-wider uppercase font-normal">M. Nafis Fikri</h1>
-                    <p class="font-handwriting text-3xl md:text-4xl text-rose-200 py-1">&amp;</p>
-                    <h1 class="font-serif-custom text-2xl sm:text-3xl md:text-4xl tracking-wider uppercase font-normal">Jeni Aulia</h1>
+                <div class="space-y-1 mb-6 sm:mb-8 reveal delay-300">
+                    <h1
+                        class="font-serif-custom text-xl sm:text-3xl md:text-4xl tracking-wider uppercase font-semibold text-gray-800">
+                        M. Nafis Fikri</h1>
+                    <p class="font-handwriting text-3xl md:text-4xl text-rose-400 py-1">&amp;</p>
+                    <h1
+                        class="font-serif-custom text-xl sm:text-3xl md:text-4xl tracking-wider uppercase font-semibold text-gray-800">
+                        Jeni Aulia</h1>
                 </div>
 
                 <!-- Save The Date -->
-                <div class="space-y-3 text-white reveal delay-400">
-                    <p class="font-serif-custom italic text-base md:text-lg text-rose-200">Save the date:</p>
-                    <p class="font-sans-custom tracking-[0.25em] uppercase text-sm md:text-base font-medium">Desember</p>
+                <div class="space-y-3 text-gray-700 reveal delay-400">
+                    <p class="font-serif-custom italic text-base md:text-lg text-rose-500">Save the date:</p>
+                    <p class="font-sans-custom tracking-[0.2em] sm:tracking-[0.25em] uppercase text-xs sm:text-sm md:text-base font-medium text-slate-500">
+                        Desember</p>
 
                     <!-- Baris Hari | Tanggal | Jam -->
-                    <div class="flex items-center justify-center gap-3 sm:gap-4 my-2">
-                        <div class="border-y border-white/60 py-1.5 px-2 sm:px-3 min-w-[85px] sm:min-w-[100px]">
-                            <span class="text-xs sm:text-sm tracking-widest uppercase font-medium">Minggu</span>
+                    <div class="flex items-center justify-center gap-2 sm:gap-4 my-2">
+                        <div class="border-y border-slate-200 py-1.5 px-2 sm:px-3 min-w-[76px] sm:min-w-[100px]">
+                            <span
+                                class="text-[11px] sm:text-sm tracking-wider sm:tracking-widest uppercase font-medium text-slate-600">Minggu</span>
                         </div>
-                        
-                        <span class="font-serif-custom text-4xl sm:text-5xl font-bold leading-none px-1 glow-text">27</span>
-                        
-                        <div class="border-y border-white/60 py-1.5 px-2 sm:px-3 min-w-[85px] sm:min-w-[100px]">
-                            <span class="text-xs sm:text-sm tracking-widest uppercase font-medium">Jam 09:00</span>
+
+                        <span
+                            class="font-serif-custom text-3xl sm:text-5xl font-bold leading-none px-1 text-rose-500 glow-text">27</span>
+
+                        <div class="border-y border-slate-200 py-1.5 px-2 sm:px-3 min-w-[76px] sm:min-w-[100px]">
+                            <span class="text-[11px] sm:text-sm tracking-wider sm:tracking-widest uppercase font-medium text-slate-600">Jam
+                                09:00</span>
                         </div>
                     </div>
 
-                    <p class="font-sans-custom tracking-[0.2em] text-sm md:text-base pt-1">2026</p>
+                    <p class="font-sans-custom tracking-[0.2em] text-sm md:text-base pt-1 text-slate-500">2026</p>
                 </div>
 
                 <!-- Shimmer line dekoratif -->
                 <div class="shimmer-line h-px w-24 mx-auto my-5 rounded-full"></div>
 
                 <!-- Panah Scroll ke Section Foto Pengantin -->
-                <a href="#couple-section" aria-label="Gulir ke bawah" class="inline-flex flex-col items-center mt-4 text-white/80 hover:text-white transition-colors animate-bounce">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <a href="#couple-section" aria-label="Gulir ke bawah"
+                    class="inline-flex flex-col items-center mt-4 text-rose-400 hover:text-rose-500 transition-colors animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 -mt-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 -mt-3.5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                 </a>
             </div>
         </section>
-        
-        <!-- HERO SECTION (FOTO PASANGAN - BACKGROUND DIUBAH MENYESUAIKAN STYLE & WARNA REFERENSI) -->
-        <section id="couple-section" class="min-h-screen relative flex items-center justify-center pt-20 pb-16 px-4 overflow-hidden">
-            <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#1e2336] via-[#2b324d] to-[#1e2336]">
-                <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[340px] h-[340px] md:w-[520px] md:h-[520px] rounded-full bg-[#4a547d]/30 blur-3xl"></div>
-                <div class="absolute bottom-10 right-10 w-64 h-64 rounded-full bg-rose-300/10 blur-3xl"></div>
+
+        <!-- HERO SECTION (FOTO PASANGAN) -->
+        <section id="couple-section" class="min-h-screen relative flex items-center justify-center pt-16 sm:pt-20 pb-16 px-4 overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="img/WhatsApp-Image-2026-12-02-at-13.45.02.webp" alt="Couple"
+                    class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-gradient-to-b from-[#faf8f5]/50 to-[#faf8f5]"></div>
             </div>
 
-            <!-- Bintang dekoratif -->
-            <span class="star z-50" style="top:8%;left:15%;--dur:2.3s;--delay:0.2s;"></span>
-            <span class="star z-50" style="top:18%;left:80%;--dur:3.1s;--delay:0.9s;"></span>
-            <span class="star z-50" style="top:65%;left:7%;--dur:2s;--delay:0.4s;"></span>
-            <span class="star z-50" style="top:75%;left:90%;--dur:2.8s;--delay:1.1s;"></span>
+            <!-- Partikel Bintang Dekoratif -->
+            <span class="star z-10" style="top:8%;left:15%;--dur:2.3s;--delay:0.2s;"></span>
+            <span class="star z-10" style="top:18%;left:80%;--dur:3.1s;--delay:0.9s;"></span>
+            <span class="star z-10" style="top:65%;left:7%;--dur:2s;--delay:0.4s;"></span>
+            <span class="star z-10" style="top:75%;left:88%;--dur:2.8s;--delay:1.1s;"></span>
 
-            <div class="relative z-10 max-w-3xl mx-auto text-center">
-                <p class="font-sans-custom tracking-[0.3em] uppercase text-xs md:text-sm text-rose-200/90 mb-4 md:mb-8 reveal">Pernikahan Kami</p>
-                
-                <div class="glass-card rounded-3xl p-8 md:p-12 shadow-2xl mb-10 reveal delay-200">
-                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
-                        
-                        <!-- Pengantin Pria -->
-                        <div class="text-center reveal-left delay-300">
-                            <div class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-2 border-white/60 shadow-xl mb-4 ring-4 ring-white/10 card-hover">
-                                <img src="img/WhatsApp-Image-2026-12-02-at-13.45.03.webp" alt="Groom" class="w-full h-full object-cover object-top">
-                            </div>
-                            <h2 class="font-serif-custom text-xl md:text-2xl font-semibold text-white">M. Nafis Fikri</h2>
-                            <p class="text-xs md:text-sm text-slate-300 mt-2">Putra ke-1 dari Bpk. Aziz Muslim <br class="md:hidden"> & Ibu Siti Zuhariah</p>
+            <div class="relative z-10 max-w-3xl mx-auto text-center w-full">
+                <p class="font-sans-custom tracking-[0.25em] sm:tracking-[0.3em] uppercase text-xs sm:text-sm text-gray-500 mb-6 md:mb-8 reveal">Pernikahan Kami
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-10 sm:mb-12">
+
+                    <!-- Pengantin Pria -->
+                    <div class="text-center reveal-left delay-200">
+                        <div
+                            class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl mb-4 card-hover">
+                            <img src="img/WhatsApp-Image-2026-12-02-at-13.45.03.webp" alt="Groom"
+                                class="w-full h-full object-cover object-top">
                         </div>
+                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">M. Nafis Fikri</h2>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2">Putra ke-1 dari Bpk. Aziz Muslim <br
+                                class="md:hidden"> & Ibu Siti Zuhariah</p>
+                    </div>
 
-                        <div class="text-5xl md:text-6xl font-handwriting text-rose-200 py-2 md:py-0 reveal-scale delay-400 animate-float">&amp;</div>
+                    <div class="text-5xl md:text-6xl font-handwriting text-rose-400 py-1 md:py-0 reveal-scale delay-300 animate-float">&amp;</div>
 
-                        <!-- Pengantin Wanita -->
-                        <div class="text-center reveal-right delay-300">
-                            <div class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-2 border-white/60 shadow-xl mb-4 ring-4 ring-white/10 card-hover">
-                                <img src="img/WhatsApp-Image-2026-12-02-at-ohuhiu.webp" alt="Bride" class="w-full h-full object-cover object-top">
-                            </div>
-                            <h2 class="font-serif-custom text-xl md:text-2xl font-semibold text-white">Jeni Aulia</h2>
-                            <p class="text-xs md:text-sm text-slate-300 mt-2">Putri ke-1 dari Bpk. Junaedi Supendi <br class="md:hidden"> & Ibu Rumanah</p>
+                    <!-- Pengantin Wanita -->
+                    <div class="text-center reveal-right delay-200">
+                        <div
+                            class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl mb-4 card-hover">
+                            <img src="img/WhatsApp-Image-2026-12-02-at-ohuhiu.webp" alt="Bride"
+                                class="w-full h-full object-cover object-top">
                         </div>
+                        <h2 class="font-serif-custom text-xl md:text-2xl font-semibold">Jeni Aulia</h2>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2">Putri ke-1 dari Bpk. Junaedi Supendi <br
+                                class="md:hidden"> & Ibu Rumanah</p>
                     </div>
                 </div>
-                
-                <p class="max-w-xl mx-auto text-sm md:text-base text-slate-200/90 leading-relaxed italic px-2 reveal delay-500">
-                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+
+                <p class="max-w-xl mx-auto text-sm md:text-base text-gray-600 leading-relaxed italic px-2 reveal delay-400">
+                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu
+                    sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih
+                    dan sayang."
                 </p>
             </div>
         </section>
 
         <!-- COUNTDOWN SECTION -->
-        <section class="py-12 md:py-16 px-4 border-t border-white/10">
-            <div class="max-w-3xl mx-auto text-center">
-                <br>
-                <p class="font-sans-custom tracking-[0.25em] uppercase text-xs md:text-sm text-slate-300 mb-2 reveal">Menuju Hari Bahagia</p>
-                <h2 class="font-handwriting text-4xl md:text-5xl text-rose-200 mb-8 reveal delay-100">Hitung Mundur Acara</h2>
-                
-                <div id="countdown-container" class="grid grid-cols-4 gap-3 md:gap-6 max-w-xl mx-auto">
-                    <div class="glass-card rounded-2xl p-4 md:p-6 shadow-lg reveal-scale delay-100 card-hover">
-                        <span id="days" class="block font-serif-custom text-2xl md:text-4xl font-semibold text-white">00</span>
-                        <span class="text-xs md:text-sm text-slate-300 mt-1 block">Hari</span>
+        <section class="py-12 md:py-16 bg-[#faf8f5] px-4 border-t border-rose-100/60 overflow-hidden">
+            <div class="max-w-3xl mx-auto text-center w-full">
+                <p class="font-sans-custom tracking-[0.2em] sm:tracking-[0.25em] uppercase text-xs md:text-sm text-gray-500 mb-2 reveal">Menuju Hari
+                    Bahagia</p>
+                <h2 class="font-handwriting text-4xl md:text-5xl text-rose-500 mb-8 reveal delay-100">Hitung Mundur Acara</h2>
+
+                <div id="countdown-container" class="grid grid-cols-4 gap-2 sm:gap-3 md:gap-6 max-w-xl mx-auto">
+                    <div class="bg-white rounded-2xl p-3 sm:p-4 md:p-6 shadow-sm border border-rose-100 reveal-scale delay-100 card-hover">
+                        <span id="days"
+                            class="block font-serif-custom text-xl sm:text-2xl md:text-4xl font-semibold text-gray-800">00</span>
+                        <span class="text-[11px] sm:text-xs md:text-sm text-gray-500 mt-1 block">Hari</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-4 md:p-6 shadow-lg reveal-scale delay-200 card-hover">
-                        <span id="hours" class="block font-serif-custom text-2xl md:text-4xl font-semibold text-white">00</span>
-                        <span class="text-xs md:text-sm text-slate-300 mt-1 block">Jam</span>
+                    <div class="bg-white rounded-2xl p-3 sm:p-4 md:p-6 shadow-sm border border-rose-100 reveal-scale delay-200 card-hover">
+                        <span id="hours"
+                            class="block font-serif-custom text-xl sm:text-2xl md:text-4xl font-semibold text-gray-800">00</span>
+                        <span class="text-[11px] sm:text-xs md:text-sm text-gray-500 mt-1 block">Jam</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-4 md:p-6 shadow-lg reveal-scale delay-300 card-hover">
-                        <span id="minutes" class="block font-serif-custom text-2xl md:text-4xl font-semibold text-white">00</span>
-                        <span class="text-xs md:text-sm text-slate-300 mt-1 block">Menit</span>
+                    <div class="bg-white rounded-2xl p-3 sm:p-4 md:p-6 shadow-sm border border-rose-100 reveal-scale delay-300 card-hover">
+                        <span id="minutes"
+                            class="block font-serif-custom text-xl sm:text-2xl md:text-4xl font-semibold text-gray-800">00</span>
+                        <span class="text-[11px] sm:text-xs md:text-sm text-gray-500 mt-1 block">Menit</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-4 md:p-6 shadow-lg reveal-scale delay-400 card-hover">
-                        <span id="seconds" class="block font-serif-custom text-2xl md:text-4xl font-semibold text-rose-200">00</span>
-                        <span class="text-xs md:text-sm text-slate-300 mt-1 block">Detik</span>
+                    <div class="bg-white rounded-2xl p-3 sm:p-4 md:p-6 shadow-sm border border-rose-100 reveal-scale delay-400 card-hover">
+                        <span id="seconds"
+                            class="block font-serif-custom text-xl sm:text-2xl md:text-4xl font-semibold text-rose-500">00</span>
+                        <span class="text-[11px] sm:text-xs md:text-sm text-gray-500 mt-1 block">Detik</span>
                     </div>
                 </div>
-                <p class="text-xs md:text-sm text-slate-300 mt-6 reveal delay-500">Minggu, 27 Desember 2026 • Pukul 09:00 WIB</p>
-                <br>
+                <p class="text-xs md:text-sm text-gray-500 mt-6 reveal delay-500">Minggu, 27 Desember 2026 • Pukul 09:00 WIB</p>
             </div>
         </section>
 
         <!-- INFO ACARA SECTION -->
-        <section class="py-16 md:py-20 bg-[#23293f]/70 px-4 border-t border-white/10">
-            <div class="max-w-4xl mx-auto">
+        <section class="py-16 md:py-20 bg-white px-4 overflow-hidden">
+            <div class="max-w-4xl mx-auto w-full">
                 <div class="text-center mb-12 md:mb-16">
-                    <h2 class="font-handwriting text-4xl md:text-5xl text-rose-200 mb-2 reveal">Informasi Acara</h2>
-                    <p class="text-sm md:text-base text-slate-300 max-w-lg mx-auto reveal delay-200">Dengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara kami.</p>
+                    <h2 class="font-handwriting text-4xl md:text-5xl text-rose-500 mb-2 reveal">Informasi Acara</h2>
+                    <p class="text-sm md:text-base text-gray-500 max-w-lg mx-auto reveal delay-200">Dengan memohon rahmat & ridho Allah SWT,
+                        kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara kami.</p>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-6 md:gap-8">
                     <!-- Akad Nikah -->
-                    <div class="glass-card p-6 md:p-8 rounded-2xl text-center shadow-xl relative overflow-hidden reveal-left delay-200 card-hover">
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-rose-200/80 to-transparent shimmer-line"></div>
-                        <h3 class="font-serif-custom text-xl md:text-2xl font-semibold mb-4 text-white">Akad Nikah</h3>
-                        <div class="space-y-3 md:space-y-4 text-slate-200">
-                            <p class="font-medium text-base md:text-lg text-rose-200">Minggu, 27 Desember 2026</p>
+                    <div
+                        class="bg-[#faf8f5] p-6 md:p-8 rounded-2xl text-center shadow-sm border border-gray-100 relative overflow-hidden reveal-left delay-200 card-hover">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-rose-400"></div>
+                        <div class="absolute top-0 left-0 w-full h-2 shimmer-line"></div>
+                        <h3 class="font-serif-custom text-xl md:text-2xl font-semibold mb-4 text-gray-800">Akad Nikah</h3>
+                        <div class="space-y-3 md:space-y-4 text-gray-600">
+                            <p class="font-medium text-base md:text-lg">Minggu, 27 Desember 2026</p>
                             <p class="text-sm md:text-base">09:00 WIB - Selesai</p>
-                            <hr class="w-16 mx-auto border-white/25 my-2">
-                            <p class="font-medium text-white">Mushola Nurul Iman</p>
-                            <p class="text-xs md:text-sm text-slate-300">Kp. Sumber Waras RT01/RW01 Ds. Mekarmanik, Kec. Bojongmanik, Kab. Lebak, Banten</p>
+                            <hr class="w-16 mx-auto border-gray-300 my-2">
+                            <p class="font-medium text-gray-800">Mushola Nurul Iman</p>
+                            <p class="text-xs md:text-sm">Kp. Sumber Waras RT01/RW01 Ds. Mekarmanik, Kec. Bojongmanik, Kab.
+                                Lebak, Banten</p>
                         </div>
                     </div>
 
                     <!-- Resepsi -->
-                    <div class="glass-card p-6 md:p-8 rounded-2xl text-center shadow-xl relative overflow-hidden reveal-right delay-300 card-hover">
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-rose-200/80 to-transparent shimmer-line"></div>
-                        <h3 class="font-serif-custom text-xl md:text-2xl font-semibold mb-4 text-white">Resepsi</h3>
-                        <div class="space-y-3 md:space-y-4 text-slate-200">
-                            <p class="font-medium text-base md:text-lg text-rose-200">Sabtu, 25 Desember 2026</p>
+                    <div
+                        class="bg-[#faf8f5] p-6 md:p-8 rounded-2xl text-center shadow-sm border border-gray-100 relative overflow-hidden reveal-right delay-300 card-hover">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-rose-400"></div>
+                        <div class="absolute top-0 left-0 w-full h-2 shimmer-line"></div>
+                        <h3 class="font-serif-custom text-xl md:text-2xl font-semibold mb-4 text-gray-800">Resepsi</h3>
+                        <div class="space-y-3 md:space-y-4 text-gray-600">
+                            <p class="font-medium text-base md:text-lg">Sabtu, 25 Desember 2026</p>
                             <p class="text-sm md:text-base">11:00 WIB - 15:00 WIB</p>
-                            <hr class="w-16 mx-auto border-white/25 my-2">
-                            <p class="font-medium text-white">Hotel Royale Krakatau</p>
-                            <p class="text-xs md:text-sm text-slate-300">Jl. KH. Yasin Beji No.4, Cilegon, Banten</p>
+                            <hr class="w-16 mx-auto border-gray-300 my-2">
+                            <p class="font-medium text-gray-800">Hotel Royale Krakatau</p>
+                            <p class="text-xs md:text-sm">Jl. KH. Yasin Beji No.4, Cilegon, Banten</p>
                         </div>
                     </div>
                 </div>
@@ -215,34 +482,32 @@
         </section>
 
         <!-- GMAPS SECTION -->
-        <section class="py-16 md:py-20 px-4 border-t border-white/10">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="font-handwriting text-4xl md:text-5xl text-rose-200 mb-4 reveal">Lokasi Acara</h2>
-                <p class="text-sm md:text-base text-slate-300 mb-8 max-w-lg mx-auto reveal delay-200">Silakan gunakan peta di bawah ini untuk memudahkan perjalanan Anda menuju lokasi acara kami.</p>
-                
-                <div class="glass-card p-3 md:p-5 rounded-3xl shadow-2xl reveal delay-300">
-                    <div class="relative w-full overflow-hidden rounded-2xl h-[300px] md:h-[420px] border border-white/20">
-                        <iframe 
-                            class="w-full h-full border-0"
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350.31937063346794!2d106.15267181278622!3d-6.595702873629365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e424372ddf40f87%3A0x1e91c7b4cf975236!2sMushola%20Nurul%20Iman!5e0!3m2!1sid!2sid!4v1796284144905!5m2!1sid!2sid" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
+        <section class="py-16 md:py-20 bg-[#faf8f5] px-4 overflow-hidden">
+            <div class="max-w-4xl mx-auto text-center w-full">
+                <h2 class="font-handwriting text-4xl md:text-5xl text-rose-500 mb-4 reveal">Lokasi Acara</h2>
+                <p class="text-sm md:text-base text-gray-500 mb-8 max-w-lg mx-auto reveal delay-200">Silakan gunakan peta di bawah ini untuk
+                    memudahkan perjalanan Anda menuju lokasi acara kami.</p>
+
+                <div class="bg-white p-3 md:p-5 rounded-3xl shadow-md border border-gray-100 reveal delay-300">
+                    <div class="relative w-full overflow-hidden rounded-2xl h-[280px] sm:h-[320px] md:h-[420px]">
+                        <iframe class="w-full h-full border-0"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350.31937063346794!2d106.15267181278622!3d-6.595702873629365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e424372ddf40f87%3A0x1e91c7b4cf975236!2sMushola%20Nurul%20Iman!5e0!3m2!1sid!2sid!4v1796284144905!5m2!1sid!2sid"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
                     </div>
 
                     <div class="pt-5 pb-3 px-2 flex flex-col items-center reveal delay-400">
-                        <p class="font-serif-custom text-lg font-semibold text-white mb-1">Mushola Nurul Iman</p>
-                        <p class="text-xs md:text-sm text-slate-300 max-w-md mb-6">
+                        <p class="font-serif-custom text-lg font-semibold text-gray-800 mb-1">Mushola Nurul Iman</p>
+                        <p class="text-xs md:text-sm text-gray-600 max-w-md mb-6">
                             Kp. Sumber Waras RT01/RW01 Ds. Mekarmanik, Kec. Bojongmanik, Kab. Lebak, Banten
                         </p>
-                        
-                        <a href="https://maps.app.goo.gl/KAK3D2vW5GwZUNPM7" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center gap-2 bg-white/95 text-[#1e2336] text-sm md:text-base font-medium px-7 py-3.5 rounded-full hover:bg-rose-200 active:scale-95 transition-all duration-300 shadow-lg">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-rose-500" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+
+                        <a href="https://maps.app.goo.gl/KAK3D2vW5GwZUNPM7" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 bg-rose-500 text-white text-sm md:text-base font-medium px-6 sm:px-7 py-3.5 rounded-full hover:bg-rose-600 active:scale-95 transition-all duration-300 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
                             </svg>
                             <span>Petunjuk Arah Google Maps</span>
                         </a>
@@ -251,27 +516,32 @@
             </div>
         </section>
 
-        <!-- MUSIC & FLOATING BUTTON (Warna tombol disesuaikan dengan aksen crimson-pink pada gambar referensi) -->
+        <!-- MUSIC & FLOATING BUTTON -->
         <audio id="backgroundMusic" loop>
             <source src="mp3/Nadhif Basalamah - bergema sampai selamanya (Official Lyric Video).mp3" type="audio/mpeg">
         </audio>
 
         <button id="btn-music-toggle" aria-label="Putar atau Jeda Musik" title="Musik Latar"
-                class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#e63956] text-white shadow-xl flex items-center justify-center hover:bg-[#d12d49] transition-all duration-300 cursor-pointer border-2 border-white">
-            <svg id="icon-music-on" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-spin-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-rose-500 text-white shadow-lg flex items-center justify-center hover:bg-rose-600 transition-all duration-300 cursor-pointer border-2 border-white">
+            <svg id="icon-music-on" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-spin-slow" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
             </svg>
-            <svg id="icon-music-off" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <svg id="icon-music-off" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
             </svg>
         </button>
 
         <!-- FOOTER -->
-        <footer class="bg-[#141826] text-white text-center py-10 px-4 border-t border-white/10">
-            <p class="font-handwriting text-4xl text-rose-200 mb-4 reveal">Nafis & Jeni</p>
-            <p class="text-sm text-slate-300 max-w-md mx-auto reveal delay-200">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
-            <p class="text-xs text-slate-500 mt-8 reveal delay-300">© 2026 Digital Invitation. All rights reserved.</p>
+        <footer class="bg-gray-900 text-white text-center py-10 px-4 overflow-hidden">
+            <p class="font-handwriting text-4xl mb-4 reveal">Nafis & Jeni</p>
+            <p class="text-sm opacity-60 max-w-md mx-auto reveal delay-200">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+                Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            <p class="text-xs opacity-40 mt-8 reveal delay-300">© 2026 Digital Invitation. All rights reserved.</p>
         </footer>
 
     </main>
@@ -292,9 +562,10 @@
                     entry.target.classList.add('visible');
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
 
         allReveal.forEach(el => observer.observe(el));
     </script>
 </body>
+
 </html>
