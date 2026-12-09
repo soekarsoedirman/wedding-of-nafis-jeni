@@ -584,3 +584,88 @@ body {
     #btn-music-toggle, #cover-screen, audio { display: none !important; }
     .main-content { overflow: visible; }
 }
+
+/* =====================================================
+   SECTION GIFT — Amplop Digital
+   Semua variabel warna merujuk token :root yang sudah ada.
+   ===================================================== */
+
+/* Wrapper logo platform */
+.gift-logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Logo GoPay — ukuran proporsional, sudut ikut rounded logo asli */
+.dompet-digital {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;          /* rounded-corner khas logo GoPay */
+    display: block;
+    object-fit: contain;
+    /* Bayangan tipis biru GoPay agar logo tidak "melayang" di atas krem */
+    box-shadow: 0 4px 16px rgba(0, 173, 239, 0.22),
+                0 1px 4px  rgba(0,   0,   0, 0.08);
+}
+
+/* Nomor rekening — tabular agar digit sejajar */
+.gift-account-number {
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+/* Tombol Salin Nomor — mengikuti sistem .btn-primary yang ada */
+.gift-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, var(--terra), var(--terra-dk));
+    color: var(--white-warm);
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    border: none;
+    box-shadow: 0 4px 18px rgba(200, 113, 74, 0.35);
+    cursor: pointer;
+    min-height: 48px;
+    min-width: 160px;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gift-copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(200, 113, 74, 0.48);
+}
+
+.gift-copy-btn:active {
+    transform: scale(0.97);
+}
+
+/* State "Tersalin!" — beralih ke emas */
+.gift-copy-btn.copied {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+    box-shadow: 0 4px 18px rgba(201, 162, 75, 0.4);
+    transform: scale(1.02);
+}
+
+/* Layar sangat sempit */
+@media (max-width: 360px) {
+    .gift-copy-btn {
+        padding: 12px 24px;
+        font-size: 13px;
+        min-width: 140px;
+    }
+    .gift-account-number {
+        font-size: 24px !important;
+        letter-spacing: 0.04em !important;
+    }
+}

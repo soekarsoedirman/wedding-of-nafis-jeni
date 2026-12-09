@@ -591,6 +591,102 @@
 
 
     <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECTION 6 — DIGITAL GIFT (AMPLOP DIGITAL)
+         Background: ivory + parang watermark
+         Posisi: tepat setelah section Lokasi
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="gift-section"
+             class="py-16 sm:py-20 px-4 relative overflow-hidden section-ivory bg-parang"
+             style="border-top:1px solid rgba(201,162,75,0.2);">
+
+        <!-- Cahaya latar halus -->
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] rounded-full"
+                 style="background:radial-gradient(circle, rgba(201,162,75,0.07) 0%, transparent 70%);"></div>
+        </div>
+
+        <div class="relative z-10 max-w-[480px] mx-auto text-center">
+
+            <!-- Label section -->
+            <p class="font-sans tracking-[0.3em] uppercase text-[11px] text-brown mb-2 reveal">
+                Hadiah &amp; Doa
+            </p>
+
+            <!-- Judul section -->
+            <h2 class="font-script text-[40px] sm:text-[46px] text-gold mb-3 reveal delay-100">
+                Amplop Digital
+            </h2>
+
+            <!-- Deskripsi singkat -->
+            <p class="font-serif-eb text-[14px] sm:text-[15px] mb-8 reveal delay-200"
+               style="color:#4A3728;">
+                Kehadiran Bapak/Ibu/Saudara/i merupakan hadiah terbaik bagi kami. Tetapi jika memberi merupakan tanda kasih, kami dengan senang hati menerimanya. Semoga kebaikan, keberkahan, dan kesehatan selalu diberikan kepada kita semua. Aamiin...
+            </p>
+
+            <!-- Kartu GoPay -->
+            <div class="gift-card glass-card rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden
+                        ornament-frame reveal-scale delay-300"
+                 style="border-color:rgba(201,162,75,0.35);">
+
+                <!-- Shimmer top -->
+                <div class="card-shimmer-top" aria-hidden="true"></div>
+
+                <!-- Logo GoPay -->
+                <div class="gift-logo-wrap reveal delay-300">
+                    <img src="img/gpy.webp"
+                         alt="GoPay"
+                         width="72" height="72"
+                         loading="lazy"
+                         decoding="async"
+                         class="dompet-digital">
+                </div>
+
+                <!-- Shimmer line pemisah -->
+                <div class="shimmer-line h-px w-16 mx-auto my-5 rounded-full" aria-hidden="true"></div>
+
+                <!-- Nomor rekening/HP -->
+                <div class="gift-account-info reveal delay-400">
+                    <p class="font-sans text-[11px] tracking-[0.2em] uppercase text-brown mb-1">
+                        Nomor GoPay
+                    </p>
+                    <p class="gift-account-number font-serif text-[28px] sm:text-[32px] font-semibold text-charcoal
+                               tracking-[0.06em] mb-1"
+                       id="gift-number"
+                       aria-label="Nomor GoPay: 0812-3456-7890">
+                        0858-1751-3288
+                    </p>
+                    <p class="font-sans text-[12px] text-brown">
+                        a.n. <span class="font-serif text-[14px] font-medium text-charcoal">Jeni Aulia</span>
+                    </p>
+                </div>
+
+                <!-- Shimmer line pemisah bawah -->
+                <div class="shimmer-line h-px w-16 mx-auto my-5 rounded-full" aria-hidden="true"></div>
+
+                <!-- Tombol Salin Nomor -->
+                <button id="btn-copy-gift"
+                        class="gift-copy-btn reveal delay-500"
+                        aria-label="Salin nomor GoPay"
+                        data-number="081234567890"
+                        data-label-default="✦ &nbsp;Salin Nomor"
+                        data-label-copied="✓ &nbsp;Tersalin!">
+                    <span id="btn-copy-gift-label">✦ &nbsp;Salin Nomor</span>
+                </button>
+
+            </div>
+            <!-- /kartu GoPay -->
+
+            <!-- Catatan kaki lembut -->
+            <!-- <p class="font-sans text-[11px] text-brown/70 mt-5 reveal delay-500">
+                Konfirmasi transfer tidak diperlukan. Terima kasih atas kebaikan hati Anda. 🙏
+            </p> -->
+
+        </div>
+    </section>
+    <!-- /SECTION 6 — DIGITAL GIFT -->
+
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
          PEMUTAR MUSIK — Audio element tersembunyi
     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
     <audio id="backgroundMusic" loop preload="none">
@@ -729,6 +825,55 @@
         }
     });
     observer.observe(orig, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
+<!-- Salin Nomor Gift — clipboard API dengan fallback -->
+<script>
+(function () {
+    'use strict';
+
+    var btn   = document.getElementById('btn-copy-gift');
+    var label = document.getElementById('btn-copy-gift-label');
+    if (!btn || !label) return;
+
+    var number       = btn.getAttribute('data-number');
+    var labelDefault = btn.getAttribute('data-label-default');
+    var labelCopied  = btn.getAttribute('data-label-copied');
+    var timer        = null;
+
+    function onCopied() {
+        btn.classList.add('copied');
+        label.innerHTML = labelCopied;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            btn.classList.remove('copied');
+            label.innerHTML = labelDefault;
+        }, 2000);
+    }
+
+    function fallbackCopy(text) {
+        // textarea trick untuk browser tanpa Clipboard API
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); onCopied(); }
+        catch (e) { console.warn('Copy gagal:', e); }
+        document.body.removeChild(ta);
+    }
+
+    btn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(number)
+                .then(onCopied)
+                .catch(function () { fallbackCopy(number); });
+        } else {
+            fallbackCopy(number);
+        }
+    });
 })();
 </script>
 
