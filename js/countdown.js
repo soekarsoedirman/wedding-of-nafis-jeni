@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Target waktu: 27 Desember 2026 pukul 09:00:00 WIB (+07:00)
-    const targetDate = new Date('2026-12-27T09:00:00+07:00').getTime();
+    const targetDate = new Date('2027-01-09T09:00:00+07:00').getTime();
 
     const daysEl = document.getElementById('days');
     const hoursEl = document.getElementById('hours');
